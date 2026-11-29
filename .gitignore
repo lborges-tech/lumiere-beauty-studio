@@ -1,0 +1,19 @@
+# Backups
+*.zip
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Configurações locais
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Ferramentas internas de desenvolvimento
+image-curator/
+AGENTS.md
+
+# Dependências
+node_modules/
