@@ -1,48 +1,39 @@
 ﻿"use strict";
 
-const toggle = document.querySelector(".menu-toggle");
-const menu = document.querySelector("#menu");
+const mobileMenu = document.querySelector(".mobile-menu");
+const toggle = mobileMenu.querySelector("summary");
+const menu = mobileMenu.querySelector("nav");
 const mobile = window.matchMedia("(max-width: 52rem)");
-
-function setMenu(open) {
-  menu.classList.toggle("is-open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-}
-
-toggle.addEventListener("click", () => {
-  setMenu(toggle.getAttribute("aria-expanded") === "false");
-});
 
 menu.addEventListener("click", (event) => {
   const link = event.target.closest("a");
-  if (!mobile.matches || !link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
-  setMenu(false);
   document.querySelector(link.hash)?.focus({ preventScroll: true });
+  mobileMenu.open = false;
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu.classList.contains("is-open")) {
-    setMenu(false);
+  if (event.key === "Escape" && mobileMenu.open) {
+    event.preventDefault();
     toggle.focus();
+    mobileMenu.open = false;
   }
 });
 
 document.addEventListener("focusin", (event) => {
-  if (event.target !== toggle && !menu.contains(event.target)) setMenu(false);
+  if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
 });
 
 document.addEventListener("click", (event) => {
-  if (!toggle.contains(event.target) && !menu.contains(event.target)) {
-    if (mobile.matches && menu.contains(document.activeElement)) toggle.focus();
-    setMenu(false);
+  if (mobileMenu.open && !mobileMenu.contains(event.target)) {
+    if (menu.contains(document.activeElement)) toggle.focus();
+    mobileMenu.open = false;
   }
 });
 
 mobile.addEventListener("change", () => {
-  if (mobile.matches && menu.contains(document.activeElement)) toggle.focus();
-  setMenu(false);
+  mobileMenu.open = false;
 });
 
 const service = document.querySelector("#service-select");
@@ -94,4 +85,3 @@ copy.addEventListener("click", async () => {
 service.disabled = false;
 prepare.disabled = false;
 document.querySelector("#year").textContent = new Date().getFullYear();
-document.body.classList.remove("no-js");
