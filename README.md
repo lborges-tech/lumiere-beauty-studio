@@ -39,7 +39,9 @@ Abra o arquivo index.html no navegador ou utilize a extensão Live Server do VS 
 
 ## Demonstração online
 
-Publicação em breve.
+Acesse a landing page publicada:
+
+[Lumière Beauty Studio](https://lborges-tech.github.io/lumiere-beauty-studio/)
 
 ## Créditos das imagens
 
